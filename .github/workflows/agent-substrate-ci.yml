@@ -1,0 +1,30 @@
+name: Agent Substrate sample
+
+on:
+  push:
+    paths:
+      - "agent/**"
+      - "actor-template.yaml"
+      - "README.md"
+      - ".gitignore"
+      - ".github/workflows/agent-substrate-ci.yml"
+  pull_request:
+    paths:
+      - "agent/**"
+      - "actor-template.yaml"
+      - "README.md"
+      - ".gitignore"
+      - ".github/workflows/agent-substrate-ci.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test agent
+        run: npm test --prefix agent
+      - name: Build container image
+        run: docker build -t stateful-agent:ci agent

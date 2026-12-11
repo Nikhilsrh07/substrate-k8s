@@ -1,0 +1,13 @@
+{
+  "name": "agent-substrate-stateful-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal stateful HTTP actor for the Agent Substrate GKE lab",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
